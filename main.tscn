@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bvgcj5im08bwt"]
+
+[ext_resource type="Script" uid="uid://g7ynbrvfa0qg" path="res://rich_text_label.gd" id="1_ig7tw"]
+
+[node name="Node2D" type="Node2D" unique_id=1411789902]
+
+[node name="Window" type="Window" parent="." unique_id=339358043]
+oversampling_override = 1.0
+title = "helloworld"
+position = Vector2i(0, 36)
+size = Vector2i(800, 450)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Window" unique_id=1094011023]
+offset_left = 5.0
+offset_top = -2.0
+offset_right = 803.0
+offset_bottom = 449.0
+focus_mode = 1
+text = "hello world!"
+selection_enabled = true
+script = ExtResource("1_ig7tw")
+
+[node name="LineEdit" type="LineEdit" parent="Window" unique_id=1887329738]
+offset_left = 3.0
+offset_top = 415.0
+offset_right = 801.0
+offset_bottom = 452.0
+expand_to_text_length = true
+backspace_deletes_composite_character_enabled = true
+draw_control_chars = true
+caret_blink = true
+caret_force_displayed = true
+
+[connection signal="text_submitted" from="Window/LineEdit" to="Window/RichTextLabel" method="_on_line_edit_text_submitted"]
